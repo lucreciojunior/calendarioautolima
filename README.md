@@ -40,3 +40,4 @@ As planilhas antigas em `planilha/` (`Escala-Oficina*.xlsx`, `Escala-Calendario.
 - `src/state`: estado, reducer e persistência.
 - `src/pages`, `src/components`, `src/reports`: telas, UI e relatórios/exportação (Excel e PDF).
 # calendarioautolima
+# calendarioautolima
