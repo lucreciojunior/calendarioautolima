@@ -151,5 +151,3 @@ export function buildReport(id: ReportId, state: AppState, f: Filters): Report {
     }
   }
 }
-
-export const weekdayName = (d: string) => WEEKDAYS[parseISO(d).getDay()]

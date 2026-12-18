@@ -19,12 +19,6 @@ export function daysOfMonth(month: string): string[] {
   return Array.from({ length: n }, (_, i) => `${month}-${pad(i + 1)}`)
 }
 
-export function addMonths(month: string, n: number): string {
-  const [y, m] = month.split('-').map(Number)
-  const d = new Date(y, m - 1 + n, 1)
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`
-}
-
 /** Segunda-feira da semana da data. */
 export function weekStart(date: string): string {
   const d = parseISO(date)

@@ -1,5 +1,5 @@
 -- =====================================================================
--- Escala da Oficina — banco de dados (Supabase / Postgres)
+-- Auto Lima Calendário — banco de dados (Supabase / Postgres)
 -- Como usar: Supabase > SQL Editor > New query > cole este arquivo > Run.
 -- Pode rodar de novo sem perder dados (o admin só é criado se não existir).
 --

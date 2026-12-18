@@ -181,5 +181,3 @@ export function makeSchedule(state: ScheduleInput) {
     nextOff,
   }
 }
-
-export type Schedule = ReturnType<typeof makeSchedule>

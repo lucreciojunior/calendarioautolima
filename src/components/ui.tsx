@@ -64,19 +64,19 @@ export function MonthPicker({ value, onChange }: { value: string; onChange: (m: 
     onChange(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`)
   }
   return (
-    <div className="row">
-      <button onClick={() => shift(-12)} aria-label="Ano anterior" title="Ano anterior">«</button>
+    <div className="row month-picker">
+      <button className="year-btn" onClick={() => shift(-12)} aria-label="Ano anterior" title="Ano anterior">«</button>
       <button onClick={() => shift(-1)} aria-label="Mês anterior">‹</button>
       <input type="month" value={value} onChange={(e) => e.target.value && onChange(e.target.value)} aria-label="Mês" />
       <button onClick={() => shift(1)} aria-label="Próximo mês">›</button>
-      <button onClick={() => shift(12)} aria-label="Próximo ano" title="Próximo ano">»</button>
+      <button className="year-btn" onClick={() => shift(12)} aria-label="Próximo ano" title="Próximo ano">»</button>
     </div>
   )
 }
 
 export const useDocumentTitle = (t: string) =>
   useEffect(() => {
-    document.title = `${t} · Escala da Oficina`
+    document.title = `${t} · Auto Lima Calendário`
   }, [t])
 
 /** Filtro por pessoa e função. Devolve o controle e a lista de funcionários ativos filtrados. */

@@ -24,10 +24,9 @@ export default function Login({ onLogin }: { onLogin: (token: string, user: User
   return (
     <div className="login-page">
       <form className="card login-card" onSubmit={submit} noValidate>
-        <div className="brand" style={{ justifyContent: 'center' }}>
-          <span className="logo">🔧</span> Escala Oficina
-        </div>
-        <h1 style={{ textAlign: 'center' }}>Entrar</h1>
+        <img className="login-logo" src="/logo-autolima.png" alt="Auto Lima Peças e Serviços — Fone 3456-1001 — @autolimapecaseservicos" />
+        <h1 style={{ textAlign: 'center' }}>Calendário de folgas</h1>
+        <p className="muted" style={{ textAlign: 'center', margin: 0 }}>Entre com seu usuário e senha</p>
         <label className="field">
           Usuário
           <input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" autoFocus />

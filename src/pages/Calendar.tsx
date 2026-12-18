@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { WEEKDAYS, currentMonth, daysOfMonth, formatBR, parseISO, todayISO } from '../domain/dates'
+import { WEEKDAYS, WEEKDAYS_SHORT, currentMonth, daysOfMonth, formatBR, parseISO, todayISO } from '../domain/dates'
 import { makeSchedule } from '../domain/schedule'
 import { Modal, MonthPicker, PageHead, StatusBadge, TeamAlert, usePeopleFilter, useDocumentTitle } from '../components/ui'
 import { useApp } from '../state/AppContext'
@@ -74,6 +74,28 @@ export default function Calendar() {
             </button>
           )
         })}
+      </div>
+
+      {/* no celular: lista dos dias com quem folga (o calendário fica pequeno) */}
+      <div className="mobile-only">
+        <h2 style={{ marginTop: '1rem' }}>{single ? `Folgas de ${list[0].name}` : 'Folgas do mês'}</h2>
+        <div className="day-list">
+          {cells
+            .filter((c) => !c.pre && settings.week[c.weekday].open && (single ? c.first?.status === 'off' : true))
+            .map((c) => (
+              <button key={c.date} className={`card ${c.weekday === 6 ? 'sat' : ''} ${c.date === today ? 'today' : ''}`} onClick={() => setSelected(c.date)}>
+                <span className="dl-date">
+                  {formatBR(c.date).slice(0, 5)}
+                  <small>{WEEKDAYS_SHORT[c.weekday]}</small>
+                </span>
+                <span>
+                  {c.issues.length > 0 && '⚠ '}
+                  {c.offNames.length ? <span className="dl-names">{c.offNames.join(', ')}</span> : <span className="muted">Ninguém de folga</span>}
+                  {!single && <span className="muted"> · {c.working} trabalham</span>}
+                </span>
+              </button>
+            ))}
+        </div>
       </div>
 
       {selected && (

@@ -102,7 +102,7 @@ export const INICIO_PADRAO = utc(2026, 12, 16)
 
 export function buildCalendario({ team = EQUIPE_PADRAO, roles = ROLES_PADRAO, inicio = INICIO_PADRAO, ajustes = AJUSTES_PADRAO } = {}) {
   const wb = new ExcelJS.Workbook()
-  wb.creator = 'Escala da Oficina'
+  wb.creator = 'Auto Lima Calendário'
   const cal = wb.addWorksheet('CALENDÁRIO', { properties: { tabColor: { argb: RED } }, views: [{ showGridLines: false }], pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 } })
   const eq = wb.addWorksheet('EQUIPE', { properties: { tabColor: { argb: YEL } }, views: [{ showGridLines: false, state: 'frozen', ySplit: 4 }] })
   const aj = wb.addWorksheet('AJUSTES', { properties: { tabColor: { argb: YEL } }, views: [{ showGridLines: false, state: 'frozen', ySplit: 1 }] })
@@ -110,7 +110,7 @@ export function buildCalendario({ team = EQUIPE_PADRAO, roles = ROLES_PADRAO, in
 
   // =============== EQUIPE ===============
   eq.columns = [{ width: 28 }, { width: 16 }, { width: 10 }, { width: 16 }, { width: 11 }, { width: 18 }, { width: 3 }, { width: 24 }, { width: 14 }, { width: 11 }, { width: 11 }, { width: 16 }, { width: 14 }]
-  banner(eq, 'A2:M2', '[ ESCALA DA OFICINA ]  —  EQUIPE E HORÁRIOS')
+  banner(eq, 'A2:M2', '[ AUTO LIMA CALENDÁRIO ]  —  EQUIPE E HORÁRIOS')
   eq.getRow(2).height = 28
   eq.mergeCells('A3:M3')
   eq.getCell('A3').value = 'Células amarelas são para editar. Para tirar alguém: ATIVO? = NÃO. 1ª FOLGA = primeiro dia de folga no rodízio (antes dele a pessoa trabalha). Quem entrar depois: escolha um dia da semana em que ninguém da mesma função folga (a POSIÇÃO fica vermelha se repetir).'
@@ -315,7 +315,7 @@ export function buildCalendario({ team = EQUIPE_PADRAO, roles = ROLES_PADRAO, in
   cal.getColumn(1).width = 1.7
   for (let c = 2; c <= 8; c++) cal.getColumn(c).width = 22
   for (let c = 11; c <= 25; c++) cal.getColumn(c).hidden = true
-  banner(cal, 'B2:H2', '[ ESCALA DA OFICINA ]  —  CALENDÁRIO DO MÊS')
+  banner(cal, 'B2:H2', '[ AUTO LIMA CALENDÁRIO ]  —  CALENDÁRIO DO MÊS')
   cal.getRow(2).height = 30
   cal.mergeCells('B3:H3')
   cal.getCell('B3').value = 'Escolha o ano e o mês. Cada dia mostra quantos trabalham e quem está de FOLGA. Equipe, 1ª folga e início da escala: aba EQUIPE. Trocar um dia: aba AJUSTES.'

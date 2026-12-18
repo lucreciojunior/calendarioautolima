@@ -122,7 +122,10 @@ export default function Session({ children }: { children: ReactNode }) {
 export function Center({ children }: { children: ReactNode }) {
   return (
     <div className="login-page">
-      <div className="card login-card" style={{ textAlign: 'center' }}>{children}</div>
+      <div className="card login-card" style={{ textAlign: 'center' }}>
+        <img className="login-logo" src="/logo-marca.png" alt="Auto Lima" />
+        {children}
+      </div>
     </div>
   )
 }

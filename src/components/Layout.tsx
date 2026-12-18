@@ -34,8 +34,9 @@ export default function Layout() {
   const onde = saved.target === 'banco' ? 'no banco' : 'neste navegador'
   useEffect(() => setOpen(false), [loc.pathname])
   const toggleBtn = (
-    <button onClick={toggle} aria-label="Alternar tema escuro">
-      {theme === 'dark' ? '☀️ Claro' : '🌙 Escuro'}
+    <button className="theme-btn" onClick={toggle} aria-label="Alternar tema escuro" title="Alternar tema">
+      {theme === 'dark' ? '☀' : '🌙'}
+      <span className="theme-label">{theme === 'dark' ? ' Claro' : ' Escuro'}</span>
     </button>
   )
   return (
@@ -43,7 +44,8 @@ export default function Layout() {
       <div className={`scrim ${open ? 'open' : ''}`} onClick={() => setOpen(false)} />
       <aside className={`sidebar ${open ? 'open' : ''}`}>
         <div className="brand">
-          <span className="logo">🔧</span> Escala Oficina
+          <img className="brand-logo" src="/logo-marca.png" alt="Auto Lima Peças e Serviços" />
+          <span className="brand-name">Calendário</span>
         </div>
         <nav className="nav">
           {items.map(([to, icon, label]) => (
@@ -72,8 +74,8 @@ export default function Layout() {
       </aside>
       <div className="main">
         <header className="topbar">
-          <button onClick={() => setOpen(true)} aria-label="Abrir menu">☰</button>
-          <strong>Escala Oficina</strong>
+          <button className="menu-btn" onClick={() => setOpen(true)} aria-label="Abrir menu">☰</button>
+          <img className="topbar-logo" src="/logo-marca.png" alt="Auto Lima" />
           {toggleBtn}
         </header>
         <main className="content">
