@@ -41,3 +41,4 @@ As planilhas antigas em `planilha/` (`Escala-Oficina*.xlsx`, `Escala-Calendario.
 - `src/pages`, `src/components`, `src/reports`: telas, UI e relatórios/exportação (Excel e PDF).
 # calendarioautolima
 # calendarioautolima
+# calendarioautolima
